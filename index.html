@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Electrorremediación IoT — Proyecto</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --green-700:#0b6b43;
+      --green-600:#1a8a57;
+      --green-500:#24a86a;
+      --green-300:#86d6b0;
+      --bg:#f4fbf7;
+      --card:#ffffff;
+      --muted:#6b6b6b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#eef9f2);
+      color:#0f2f20;
+    }
+    header{
+      background:linear-gradient(135deg,var(--green-700),var(--green-500));
+      color:white;
+      padding:60px 20px;
+      text-align:center;
+    }
+    header .inner{max-width:1100px;margin:auto;}
+    header img.logo{height:64px; margin-bottom:12px;}
+    header h1{margin:8px 0;font-size:36px;letter-spacing: -0.5px}
+    header p{margin:0;font-size:18px;opacity:0.95}
+    nav{display:flex;gap:20px;justify-content:center;padding:12px;background:rgba(11,107,67,0.06)}
+    nav a{color:var(--green-700);text-decoration:none;font-weight:600}
+    main{max-width:1100px;margin:30px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+    .card{grid-column:span 12;background:var(--card);padding:22px;border-radius:12px;box-shadow:0 6px 18px rgba(10,50,30,0.06)}
+    .hero{display:flex;gap:20px;align-items:center}
+    .hero .left{flex:1}
+    .hero .right{flex:1;text-align:center}
+    .hero h2{margin:0 0 10px}
+    .logo-sm{height:56px}
+    .two{grid-column:span 7}
+    .one{grid-column:span 5}
+    .small{font-size:14px;color:var(--muted)}
+    .features{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .feat{background:linear-gradient(180deg,#f7fffb,#e9f9ef);padding:10px 12px;border-radius:10px;font-weight:600;color:var(--green-700)}
+    /* charts & images */
+    #chartCard{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+    canvas{max-width:100%;height:320px}
+    .imgWrap{text-align:center}
+    .imgWrap img{max-width:100%;height:auto;border-radius:8px;box-shadow:0 6px 14px rgba(10,50,30,0.06)}
+    /* sponsorship */
+    .sponsor{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .sponsor .pitch{flex:1}
+    .sponsor .btn{background:var(--green-600);color:white;padding:14px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+    /* contact form */
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #e5ece7}
+    button[type=submit]{background:var(--green-600);color:white;padding:12px;border-radius:8px;border:none;font-weight:700;cursor:pointer}
+    footer{margin-top:30px;padding:20px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--green-600),var(--green-500))}
+    @media (max-width:900px){
+      .two{grid-column:span 12}
+      .one{grid-column:span 12}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <img src="images/logo.png" alt="Logo" class="logo"/>
+    <h1>Electrorremediación de Suelos — Proyecto IoT</h1>
+    <p>Recuperación sustentable de suelos contaminados por pesticidas mediante técnicas electrocinéticas y monitoreo IoT</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#problem">Problema</a>
+  <a href="#solution">Solución</a>
+  <a href="#technology">Tecnología</a>
+  <a href="#monitor">Monitor</a>
+  <a href="#sponsor">Patrocinio</a>
+  <a href="#contact">Contacto</a>
+</nav>
+
+<main>
+  <div class="grid">
+    <section id="intro" class="card hero" style="grid-column:span 12">
+      <div class="left">
+        <h2>Monitoreo inteligente para electrorremediación</h2>
+        <p class="small">Integración de control eléctrico, sensores y análisis de datos en la nube para optimizar la remoción de pesticidas del suelo empleando electromigración, electroósmosis y electroforesis.</p>
+        <div class="features" aria-hidden>
+          <div class="feat">ESP32</div>
+          <div class="feat">pH • EC • Humedad</div>
+          <div class="feat">MOSFET • Bomba</div>
+          <div class="feat">ThingSpeak</div>
+        </div>
+      </div>
+      <div class="right">
+        <img src="images/hero.jpg" alt="Hero" style="width:260px;border-radius:10px;box-shadow:0 10px 30px rgba(10,50,30,0.08)"/>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section id="problem" class="card two">
+      <h2>Problema</h2>
+      <p>El uso extensivo de pesticidas genera acumulación de compuestos tóxicos en suelos agrícolas, afectando fertilidad, riesgo en cadenas alimentarias y contaminando recursos hídricos. Existen técnicas, pero pocas ofrecen monitoreo en tiempo real y control automatizado para optimizar procesos de remediación.</p>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution" class="card one">
+      <h2>Solución</h2>
+      <p>Aplicamos electrorremediación combinada con un sistema de control mecatrónico: electrodos, módulo de potencia, sensores y ESP32 para supervisión. El sistema controla el campo eléctrico y registra pH, conductividad, temperatura y humedad, enviando datos a ThingSpeak para análisis.</p>
+      <div style="margin-top:12px"><img src="images/diagram.png" alt="Diagrama" style="max-width:100%"/></div>
+    </section>
+
+    <!-- Technology -->
+    <section id="technology" class="card two">
+      <h2>Tecnología</h2>
+      <ul>
+        <li><strong>ESP32:</strong> unidad central con WiFi para envío de datos.</li>
+        <li><strong>Sensores:</strong> pH, EC (conductividad), sensor capacitivo de humedad y sensor DHT para ambiente.</li>
+        <li><strong>Control:</strong> MOSFETs para la conmutación del circuito de remediación y bomba de hidratación.</li>
+        <li><strong>Nube:</strong> ThingSpeak para almacenamiento, visualización y exportación de datos.</li>
+      </ul>
+      <p class="small">Nota: por seguridad, las mediciones de pH/EC se realizan en periodos donde el campo eléctrico está controlado para evitar ruido por electrólisis.</p>
+    </section>
+
+    <!-- Monitor / Chart -->
+    <section id="monitor" class="card one">
+      <h2>Monitor en Tiempo Real</h2>
+      <p class="small">Gráficas dinámicas obtenidas desde ThingSpeak. Actualización automática cada 60 s.</p>
+
+      <div id="chartCard">
+        <div style="flex:1;min-width:300px">
+          <canvas id="chartPH"></canvas>
+        </div>
+        <div style="flex:1;min-width:300px">
+          <canvas id="chartEC"></canvas>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top:12px">Última actualización: <span id="lastUpdate">—</span></p>
+    </section>
+
+    <!-- Sponsor -->
+    <section id="sponsor" class="card two">
+      <h2>Patrocinio e Impacto</h2>
+      <div class="sponsor">
+        <div class="pitch" style="flex:1">
+          <p>Invitamos a empresas, ONGs e instituciones a apoyar la etapa de validación en campo de esta tecnología. Tu patrocinio permitirá:</p>
+          <ul>
+            <li>Escalar pruebas en parcelas reales</li>
+            <li>Optimizar hardware y electrificación segura</li>
+            <li>Generar evidencia científica y datos abiertos</li>
+            <li>Impacto ambiental positivo y responsabilidad social</li>
+          </ul>
+        </div>
+
+        <div style="min-width:260px;text-align:center">
+          <a class="btn" href="#contact">Contactar para patrocinio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="card one">
+      <h2>Contacto</h2>
+      <p>¿Interesado en apoyar o colaborar? Escríbenos:</p>
+      <form id="contactForm">
+        <input id="name" placeholder="Nombre / Institución" required/>
+        <input id="email" placeholder="Correo electrónico" type="email" required/>
+        <textarea id="message" rows="5" placeholder="Mensaje / Propuesta" required></textarea>
+        <button type="submit">Enviar mensaje</button>
+      </form>
+      <p class="small" id="contactResult"></p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div>© 2025 Proyecto Electrorremediación IoT — Hecho con tecnología abierta</div>
+</footer>
+
+<script>
+/*
+  Instrucciones rápidas:
+  - Reemplaza YOUR_THINGSPEAK_CHANNEL_ID por el número de tu canal ThingSpeak.
+  - Si tu campo de pH/EC está en field1/field2 cambia los parámetros en fetchFeeds()
+*/
+const CHANNEL_ID = '3198672'; // <-- REEMPLAZA AQUÍ (solo el número)
+const RESULTS = 30; // cuántos datos cargar inicialmente
+const REFRESH_MS = 60000; // 60s auto-refresh
+
+function fetchFeeds(){
+  const url = `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=${RESULTS}`;
+  return fetch(url).then(r => {
+    if(!r.ok) throw new Error('ThingSpeak fetch error: ' + r.status);
+    return r.json();
+  });
+}
+
+function parseData(json){
+  // Ajusta uso de fields según cómo llenes ThingSpeak:
+  const feeds = json.feeds || [];
+  const timestamps = feeds.map(f=>f.created_at);
+  const phs = feeds.map(f=>f.field1 ? Number(f.field1): null);
+  const ecs = feeds.map(f=>f.field2 ? Number(f.field2): null);
+  return {timestamps, phs, ecs};
+}
+
+/* --- Chart.js setup --- */
+let chartPH, chartEC;
+function makeCharts(){
+  const ctx1 = document.getElementById('chartPH').getContext('2d');
+  const ctx2 = document.getElementById('chartEC').getContext('2d');
+
+  chartPH = new Chart(ctx1, {
+    type:'line',
+    data:{
+      labels:[],
+      datasets:[{
+        label:'pH',
+        data:[],
+        fill:false,
+        tension:0.2,
+        borderColor: 'rgba(10,120,80,0.95)',
+        pointRadius:2,
+        borderWidth:2
+      }]
+    },
+    options:{
+      scales:{y:{min:0,max:14}}, responsive:true, maintainAspectRatio:false
+    }
+  });
+
+  chartEC = new Chart(ctx2, {
+    type:'line',
+    data:{
+      labels:[],
+      datasets:[{
+        label:'Conductividad (µS/cm)',
+        data:[],
+        fill:false,
+        tension:0.2,
+        borderColor: 'rgba(6,140,90,0.95)',
+        pointRadius:2,
+        borderWidth:2
+      }]
+    },
+    options:{scales:{y:{beginAtZero:true}}, responsive:true, maintainAspectRatio:false}
+  });
+}
+
+function updateCharts(parsed){
+  const labels = parsed.timestamps.map(t => new Date(t).toLocaleString());
+  chartPH.data.labels = labels;
+  chartPH.data.datasets[0].data = parsed.phs;
+  chartPH.update();
+
+  chartEC.data.labels = labels;
+  chartEC.data.datasets[0].data = parsed.ecs;
+  chartEC.update();
+
+  document.getElementById('lastUpdate').textContent = new Date().toLocaleString();
+}
+
+/* initial load */
+makeCharts();
+function reload(){
+  fetchFeeds().then(j=>{
+    const parsed = parseData(j);
+    updateCharts(parsed);
+  }).catch(err=>{
+    console.error(err);
+    document.getElementById('lastUpdate').textContent = 'Error: ' + err.message;
+  });
+}
+reload();
+setInterval(reload, REFRESH_MS);
+
+/* contact form (local fake submit) */
+document.getElementById('contactForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  // aquí puedes conectar a un servicio real (Formspree, Netlify Forms, correo)
+  document.getElementById('contactResult').textContent = `Gracias ${name}. Tu mensaje ha sido registrado. Nos contactaremos a ${email}.`;
+  e.target.reset();
+});
+</script>
+
+</body>
+</html>
+
